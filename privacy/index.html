@@ -9,11 +9,16 @@
   body { font: 17px/1.6 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
   h1 { font-size: 1.6rem; }
   h2 { font-size: 1.15rem; margin-top: 2rem; }
+  form label { display: block; margin-top: 1rem; }
+  input, textarea, button { font: inherit; padding: .55rem .7rem; }
+  input, textarea { box-sizing: border-box; display: block; width: 100%; margin-top: .25rem; }
+  textarea { resize: vertical; }
+  button { margin-top: 1rem; }
 </style>
 </head>
 <body>
 <h1>Homepace privacy policy</h1>
-<p>Effective: October 10, 2026</p>
+<p>Effective: December 1, 2026</p>
 
 <p>Homepace is a home-chores app for Android, developed by Hugo Jeller. This policy describes the production Android app. Homepace stores your chores locally and does not send them to the developer. Android backups and sharing you choose are described below.</p>
 
@@ -51,7 +56,15 @@
 <p>If this policy changes, the new version will be posted at this address with a new effective date.</p>
 
 <h2>Contact</h2>
-<p>Developer: Hugo Jeller. Privacy questions: <a href="mailto:hugojellerferreira@hotmail.com">hugojellerferreira@hotmail.com</a>.</p>
-<p>If you email the developer, the developer receives your email address and the information you include in your message so they can respond.</p>
+<p>Developer: Hugo Jeller.</p>
+<p>Use this form for privacy questions or requests, including requests to delete a previous submission. Netlify processes and stores your reply email and message so the developer can respond. Please leave out passwords and other sensitive details.</p>
+<form name="homepace-privacy" method="POST" action="/privacy/received/" data-netlify="true" netlify-honeypot="website">
+  <p hidden><label>Leave this field blank <input name="website" tabindex="-1" autocomplete="off"></label></p>
+  <label for="reply-email">Reply email</label>
+  <input id="reply-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+  <label for="privacy-message">Privacy question or request</label>
+  <textarea id="privacy-message" name="message" rows="5" maxlength="3000" required></textarea>
+  <button type="submit">Send privacy request</button>
+</form>
 </body>
 </html>
